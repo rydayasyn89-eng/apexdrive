@@ -18,6 +18,14 @@ jobs:
           cp city-racer.html app/src/main/assets/index.html
           curl -fL -o app/src/main/assets/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' app/src/main/assets/index.html
+          mkdir -p app/src/main/res/drawable
+          python3 - <<'EOF'
+          import re,base64
+          s=open('city-racer.html',encoding='utf-8').read()
+          m=re.search(r'alt="Apex Drive" src="data:image/jpeg;base64,([^"]+)',s)
+          assert m,'city-racer.html: logo not found, upload the full file again'
+          open('app/src/main/res/drawable/logo.jpg','wb').write(base64.b64decode(m.group(1)))
+          EOF
           cat > settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
@@ -39,7 +47,7 @@ jobs:
           EOF
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-            <application android:label="Apex Drive" android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+            <application android:label="Apex Drive" android:icon="@drawable/logo" android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
               <activity android:name=".MainActivity" android:exported="true"
                   android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize">
                 <intent-filter>
