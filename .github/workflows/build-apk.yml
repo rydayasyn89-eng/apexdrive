@@ -77,7 +77,6 @@ jobs:
             }
           }
           EOF
-          - name: Build AAB
       - name: Build AAB
         run: gradle :app:bundleRelease --no-daemon
 
@@ -87,7 +86,3 @@ jobs:
           name: ApexDrive-AAB
           path: app/build/outputs/bundle/release/app-release.aab
       - name: Upload AAB
-        uses: actions/upload-artifact@v4
-        with:
-          name: ApexDrive-AAB
-          path: app/build/outputs/bundle/release/app-release.aab
